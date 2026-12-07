@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warung Bu Pita</title>
+<link rel="icon" type="image/png" href="./src/assets/logo-wbp.png">
+</head>
+<body>
+<main class="layar-masuk" id="layar-masuk" hidden>
+  <div class="kartu-masuk">
+    <div class="masuk-hero">
+      <img src="./src/assets/logo-wbp.png" alt="Logo Warung Bu Pita" width="1512" height="1040">
+    </div>
+    <div class="masuk-isi">
+      <h1>Silakan masuk</h1>
+      <p class="sub">Web Monitoring UMKM Warung Bu Pita</p>
+      <form id="form-masuk">
+        <label>Email <input id="masuk-email" type="email" autocomplete="username" placeholder="nama@email.com" required></label>
+        <label>Kata sandi <input id="masuk-sandi" type="password" autocomplete="current-password" placeholder="••••••••" required></label>
+        <button type="submit">Masuk</button>
+      </form>
+      <div class="masuk-contoh" id="masuk-contoh" hidden>
+        <p class="sub">Mode data contoh (Supabase belum diatur). Pilih peran:</p>
+        <button type="button" data-peran="operator">Masuk sebagai Operator</button>
+        <button type="button" data-peran="pemilik">Masuk sebagai Pemilik</button>
+      </div>
+      <p class="pesan-masuk" id="pesan-masuk" role="alert"></p>
+    </div>
+  </div>
+</main>
+<div class="aplikasi" hidden>
+  <header class="topbar">
+    <a class="logo" href="#beranda" aria-label="Warung Bu Pita, ke Beranda">
+      <span class="logo-ikon" aria-hidden="true"></span>
+      <span>Warung <b>Bu Pita</b></span>
+    </a>
+    <button class="bulat hamburger" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav id="menu" aria-label="Navigasi utama">
+      <a href="#beranda">Beranda</a>
+      <a href="#produksi">Produksi</a>
+      <a href="#persediaan">Persediaan</a>
+      <a href="#penjualan">Penjualan</a>
+      <a href="#kesesuaian">Cek Kesesuaian</a>
+      <a href="#simulasi" class="khusus-pemilik">Simulasi</a>
+      <a href="#laporan">Laporan</a>
+      <button type="button" class="nav-keluar" data-keluar>Keluar</button>
+    </nav>
+    <div class="aksi-atas">
+      <button class="bulat" type="button" id="tombol-cari" aria-label="Tanya sistem">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>
+      </button>
+      <div class="wadah-notif">
+        <button class="bulat lonceng" type="button" id="lonceng" aria-label="Peringatan" aria-expanded="false" aria-controls="panel-notif">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/></svg>
+          <span class="titik-notif" hidden></span>
+        </button>
+        <div class="panel-notif" id="panel-notif" role="region" aria-label="Daftar peringatan" hidden></div>
+      </div>
+      <button type="button" class="pil-peran" id="pil-peran" data-keluar>
+        <span id="nama-peran"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="kepala">
+    <div class="judul">
+      <h1 id="judul-halaman">Ringkasan</h1>
+    </div>
+    <div class="kontrol">
+      <span class="pil-tanggal">
+        <span><b id="tgl-label"></b> <span id="tgl-kini"></span></span>
+      </span>
+      <label class="pil-pilih">
+        <span class="sr-only">Periode</span>
+        <select id="periode">
+          <option value="harian">Harian</option>
+          <option value="mingguan">Mingguan</option>
+          <option value="bulanan">Bulanan</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <main class="bento">
+    <!-- Baris 1 -->
+    <section class="kartu kartu-twin" aria-labelledby="h-twin" data-tampil="semua">
+      <div class="kepala-kartu">
+        <h2 id="h-twin">Warung Bu Pita</h2>
+        <span class="legenda"><i class="l-sesuai"></i>sesuai <i class="l-selisih"></i>selisih</span>
+        <button class="titik3" type="button" data-ke="kesesuaian" aria-label="Buka Cek Kesesuaian">···</button>
+      </div>
+      <div class="denah" id="denah"></div>
+      <aside class="info-zona" id="info-zona" aria-live="polite" hidden></aside>
+      <div class="panel-kaca">
+        <div class="baris-tab">
+          <div class="chip-grup" role="tablist" aria-label="Lapisan data">
+            <button type="button" role="tab" data-tab="produksi">Produksi</button>
+            <button type="button" role="tab" data-tab="persediaan">Persediaan</button>
+            <button type="button" role="tab" data-tab="penjualan">Penjualan</button>
+          </div>
+          <button class="reset-kamera" type="button" id="reset-kamera">Lihat semua</button>
+        </div>
+        <p class="ringkas-zona" id="ringkas-zona" aria-live="polite">Klik zona di denah untuk melihat ringkasannya.</p>
+        <form class="tanya" id="form-tanya">
+          <span class="ikon-tanya" aria-hidden="true">✦</span>
+          <label class="sr-only" for="input-tanya">Tanya sistem</label>
+          <input id="input-tanya" autocomplete="off" placeholder="Tanya sistem, mis. kenapa stok tepung tidak sesuai?">
+          <button type="submit">Tanya</button>
+        </form>
+        <p class="jawaban" id="jawaban" aria-live="polite" hidden></p>
+      </div>
+    </section>
+
+    <section class="kartu kartu-omzet" aria-labelledby="h-omzet" data-tampil="beranda penjualan">
+      <div class="kepala-kartu">
+        <h2 id="h-omzet">Omzet Hari Ini</h2>
+        <button class="titik3" type="button" data-ke="penjualan" aria-label="Buka Penjualan">···</button>
+      </div>
+      <div class="angka-baris">
+        <strong class="angka-besar" id="omzet"></strong>
+      </div>
+      <ul class="daftar-produk" id="omzet-produk"></ul>
+    </section>
+
+    <!-- Halaman selain Beranda: tabel detail di samping denah -->
+    <section class="kartu kartu-detail" aria-labelledby="h-detail" data-tampil="produksi persediaan penjualan kesesuaian laporan">
+      <div class="kepala-kartu">
+        <h2 id="h-detail"></h2>
+        <button class="titik3" type="button" data-ke="beranda" aria-label="Kembali ke Beranda">···</button>
+      </div>
+      <p class="sub" id="sub-detail"></p>
+      <div class="tabel-gulir"><table id="tabel-detail"></table></div>
+      <div class="daftar-produksi" id="daftar-produksi" data-halaman="produksi" hidden></div>
+      <form class="form-fisik khusus-operator" id="form-produksi" data-halaman="produksi" hidden>
+        <h3>Catat produksi</h3>
+        <label>Produk <select name="produk" data-pilih-produk required></select></label>
+        <label>Jumlah dibuat (pcs) <input name="jumlah" type="number" inputmode="numeric" min="1" step="1" required></label>
+        <button type="submit">Catat produksi</button>
+        <p class="fisik-pesan" aria-live="polite"></p>
+      </form>
+      <form class="form-fisik khusus-operator" id="form-stok" data-halaman="persediaan" hidden>
+        <h3>Ubah stok</h3>
+        <label class="lebar">Item <select name="item" required></select></label>
+        <label>Stok tercatat <small data-satuan></small> <input name="digital" type="number" inputmode="decimal" min="0" step="any" required></label>
+        <label>Batas minimum <input name="minimum" type="number" inputmode="decimal" min="0" step="any" placeholder="opsional"></label>
+        <button type="submit">Simpan stok</button>
+        <p class="fisik-pesan" aria-live="polite"></p>
+      </form>
+      <form class="form-fisik khusus-operator" id="form-jual" data-halaman="penjualan" hidden>
+        <h3>Catat penjualan</h3>
+        <label>Produk <select name="produk" data-pilih-produk required></select></label>
+        <label>Jumlah terjual (pcs) <input name="jumlah" type="number" inputmode="numeric" min="1" step="1" required></label>
+        <p class="lebar total-jual" data-total></p>
+        <button type="submit">Catat penjualan</button>
+        <p class="fisik-pesan" aria-live="polite"></p>
+      </form>
+      <form class="form-fisik khusus-operator" id="form-fisik" data-halaman="kesesuaian" hidden>
+        <h3>Catat hitungan fisik</h3>
+        <label class="lebar">Item
+          <select id="fisik-item" required></select>
+        </label>
+        <label>Jumlah fisik <small id="fisik-satuan"></small>
+          <input id="fisik-jumlah" type="number" inputmode="decimal" step="any" min="0" required>
+        </label>
+        <label>Catatan (opsional)
+          <input id="fisik-catatan" maxlength="200" placeholder="mis. dipakai adonan pagi">
+        </label>
+        <button type="submit">Simpan</button>
+        <p class="fisik-pesan" id="fisik-pesan" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- Halaman Simulasi (Pemilik, UC-09) -->
+    <section class="kartu kartu-sim-atur" aria-labelledby="h-sim-atur" data-tampil="simulasi">
+      <div class="kepala-kartu"><h2 id="h-sim-atur">Atur skenario</h2></div>
+      <p class="sub">Ubah angka di bawah; hasil di kartu sebelah langsung dihitung ulang.</p>
+      <form class="form-sim" id="form-sim">
+        <label class="lebar">Nama skenario <input name="nama" maxlength="80" placeholder="mis. Produksi naik saat akhir pekan"></label>
+        <label class="lebar">Lama simulasi (hari) <input name="hari" type="number" inputmode="numeric" min="1" max="60" step="1" value="7" required></label>
+        <div class="lebar sim-produk" id="sim-produk"></div>
+        <button type="submit">Simpan skenario</button>
+        <button type="button" class="sekunder" id="sim-reset">Kembalikan ke data hari ini</button>
+        <p class="fisik-pesan" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="kartu kartu-sim-hasil" aria-labelledby="h-sim-hasil" data-tampil="simulasi">
+      <div class="kepala-kartu"><h2 id="h-sim-hasil">Hasil proyeksi</h2></div>
+      <div id="sim-hasil" aria-live="polite"></div>
+    </section>
+
+    <section class="kartu kartu-sim-simpan" aria-labelledby="h-sim-simpan" data-tampil="simulasi">
+      <div class="kepala-kartu"><h2 id="h-sim-simpan">Skenario tersimpan</h2></div>
+      <ul class="daftar-skenario" id="daftar-skenario"></ul>
+    </section>
+
+    <!-- Baris 2 -->
+    <section class="kartu kartu-alur" aria-labelledby="h-alur" data-tampil="beranda produksi">
+      <div class="kepala-kartu">
+        <h2 id="h-alur">Alur Jajanan</h2>
+        <button class="titik3" type="button" data-ke="produksi" aria-label="Buka Produksi">···</button>
+      </div>
+      <div class="funnel" id="funnel"></div>
+    </section>
+
+    <div class="tumpuk" data-tampil="beranda penjualan">
+      <section class="kartu kartu-dot" aria-labelledby="h-trx">
+        <div class="kepala-kartu">
+          <h2 id="h-trx">Transaksi</h2>
+          <button class="titik3" type="button" data-ke="penjualan" aria-label="Buka Penjualan">···</button>
+        </div>
+        <div class="dot-isi" id="dot-transaksi"></div>
+      </section>
+      <section class="kartu kartu-dot" aria-labelledby="h-pbl">
+        <div class="kepala-kartu">
+          <h2 id="h-pbl">Pembeli</h2>
+          <button class="titik3" type="button" data-ke="laporan" aria-label="Buka Laporan">···</button>
+        </div>
+        <div class="dot-isi" id="dot-pembeli"></div>
+      </section>
+    </div>
+
+    <a class="kartu kartu-insight" href="#kesesuaian" data-tampil="beranda persediaan" aria-label="Buka halaman Cek Kesesuaian">
+      <span class="pil-insight">✦ Insight</span>
+      <strong class="insight-angka" id="insight-skor"></strong>
+      <span class="insight-judul" id="insight-judul"></span>
+      <span class="insight-teks" id="insight-teks"></span>
+      <span class="insight-bar"><i id="insight-bar"></i></span>
+    </a>
+
+    <!-- Baris 3 -->
+    <section class="kartu kartu-jam" aria-labelledby="h-jam" data-tampil="beranda penjualan laporan">
+      <div class="kepala-kartu">
+        <h2 id="h-jam">Penjualan per Jam</h2>
+        <button class="titik3" type="button" data-ke="laporan" aria-label="Buka Laporan">···</button>
+      </div>
+      <div class="step" id="step-jam"></div>
+    </section>
+
+    <section class="kartu kartu-stok" aria-labelledby="h-stok" data-tampil="beranda">
+      <div class="kepala-kartu">
+        <h2 id="h-stok">Persediaan Bahan</h2>
+        <button class="titik3" type="button" data-ke="persediaan" aria-label="Buka Persediaan">···</button>
+      </div>
+      <div class="stok-atas" id="stok-atas"></div>
+      <ul class="daftar-stok" id="daftar-stok"></ul>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
