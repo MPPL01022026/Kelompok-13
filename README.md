@@ -342,7 +342,7 @@ Perintah lain: `npm test` untuk menjalankan tes, `npm run build` untuk membuat v
 ## Teknologi dan Tools
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=git,github,md,nodejs,blender,threejs,react,vite,supabase" alt="Teknologi dan Tools">
+  <img src="https://skillicons.dev/icons?i=git,github,md,nodejs,blender,threejs,vite,js,supabase" alt="Teknologi dan Tools">
 </p>
 
 | Kategori | Nama | Penggunaan dalam proyek | Status |
@@ -350,9 +350,10 @@ Perintah lain: `npm test` untuk menjalankan tes, `npm run build` untuk membuat v
 | Version Control | [Git](https://git-scm.com/) dan [GitHub](https://github.com/) | Menyimpan dokumen, mencatat perubahan, dan kolaborasi tim | Digunakan |
 | Desain Visual | [Canva](https://www.canva.com/) | Membuat spanduk dan materi visual proyek | Digunakan |
 | Kolaborasi Tim | [Lark](https://www.larksuite.com/) | Koordinasi tim, pembagian tugas, dan catatan pekerjaan | Digunakan |
-| Backend | [Node.js](https://nodejs.org/) | Menjalankan JavaScript di sisi server dan alat pengembangan web | Digunakan |
+| Alat Pengembangan | [Node.js](https://nodejs.org/) | Menjalankan alat pengembangan web (Vite) dan tes | Digunakan |
 | Pemodelan 3D | [Blender](https://www.blender.org/) | Membuat model 3D warung dan produk | Digunakan |
-| Tampilan Web | [Three.js](https://threejs.org/) dan [React](https://react.dev/) | Menampilkan model 3D dan grafik di browser | Digunakan |
+| Tampilan Web | [Vite](https://vite.dev/), JavaScript, dan [Three.js](https://threejs.org/) | Membangun halaman web dan menampilkan model 3D warung serta grafik di browser | Digunakan |
+| Hosting | [Netlify](https://www.netlify.com/) | Menayangkan web secara online | Digunakan |
 | Database | [Supabase](https://supabase.com/) | Menyimpan data produksi, stok, dan penjualan | Digunakan |
 
 ## Anggota Kelompok
