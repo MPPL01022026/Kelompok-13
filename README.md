@@ -289,6 +289,56 @@ Pencatatan produksi, stok bahan, dan penjualan di warung masih dilakukan secara 
 </p>
 
 
+## Penggunaan Sistem
+
+**Demo online:** [warungbupita.netlify.app](https://warungbupita.netlify.app)
+
+Sistem dipakai oleh dua peran. Akun demo diberikan terpisah, tidak ditulis di repository.
+
+| Peran | Tugas |
+|-------|-------|
+| **Operator** | Mencatat kegiatan warung: produksi, stok bahan, penjualan, dan hitungan fisik |
+| **Pemilik** | Memantau kondisi warung, melihat laporan, dan mencoba simulasi |
+
+### Menu
+
+| Menu | Isi |
+|------|-----|
+| **Beranda** | Denah 3D warung, omzet hari ini, peringatan, dan kartu Kendali (buka/tutup warung, lampu, kompor, katup gas) |
+| **Produksi** | Jumlah gorengan yang dibuat. Operator mencatat produksi lalu menandainya selesai agar masuk ke etalase |
+| **Persediaan** | Stok bahan di gudang. Operator dapat mengubah stok dan batas minimum; bahan yang menipis diberi peringatan |
+| **Penjualan** | Penjualan per produk dan per jam. Operator mencatat setiap penjualan; omzet dan stok etalase berubah otomatis |
+| **Cek Kesesuaian** | Perbandingan catatan sistem (digital) dengan hitungan barang sebenarnya (fisik). Selisih ditandai merah |
+| **Simulasi** | Khusus Pemilik: mencoba skenario, misalnya harga atau jumlah produksi berubah |
+| **Laporan** | Rekap harian, 7 hari, dan bulanan |
+
+Klik zona di denah 3D (gudang, persiapan, penggorengan, etalase, kotak uang) untuk melihat data zona tersebut.
+
+### Alur Harian Operator
+
+1. **Buka warung** di kartu Kendali pada Beranda. Pekerja di denah 3D datang, menyiapkan barang, menyalakan kompor, dan menata etalase.
+2. **Catat produksi** di menu Produksi, misalnya Bakso goreng 20 pcs, lalu klik **Tandai selesai**. Stok etalase bertambah.
+3. **Catat penjualan** di menu Penjualan setiap ada pembeli. Omzet hari ini, stok etalase, dan uang di kaleng ikut berubah.
+4. **Hitung barang sebenarnya** di akhir hari (sisa gorengan, uang di kaleng, stok bahan), lalu isi di menu Cek Kesesuaian. Status menjadi *Sesuai* bila cocok dengan catatan.
+5. **Tutup warung** di kartu Kendali.
+
+Setiap pergantian hari, angka harian (produksi, penjualan, omzet, sisa etalase, uang di kaleng) dimulai dari nol. Stok bahan gudang tetap. Data hari sebelumnya tersimpan dan bisa dilihat di Laporan.
+
+Perubahan yang dicatat Operator langsung tampil di layar Pemilik tanpa memuat ulang halaman.
+
+### Menjalankan di Komputer Sendiri
+
+Butuh [Node.js](https://nodejs.org/).
+
+```bash
+npm install
+npm run dev
+```
+
+Tanpa file `.env`, web berjalan dengan **data contoh** dan tombol "Masuk sebagai Operator/Pemilik". Untuk memakai database Supabase, salin `.env.example` menjadi `.env`, isi `VITE_SUPABASE_URL` dan `VITE_SUPABASE_ANON_KEY`, lalu jalankan file di folder `supabase/` pada SQL Editor Supabase dengan urutan: `schema.sql`, `seed.sql`, `peran.sql`, `data-bulan.sql`, `input-operator.sql`, `simulasi.sql`, `kendali.sql`, lalu `geser-tanggal.sql`. Akun Operator dan Pemilik dibuat di **Authentication → Users**, lalu diberi peran dengan SQL di bagian bawah `peran.sql`.
+
+Perintah lain: `npm test` untuk menjalankan tes, `npm run build` untuk membuat versi siap online di folder `dist`.
+
 ## Teknologi dan Tools
 
 <p align="center">
