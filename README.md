@@ -300,6 +300,10 @@ Sistem dipakai oleh dua peran. Akun demo diberikan terpisah, tidak ditulis di re
 | **Operator** | Mencatat kegiatan warung: produksi, stok bahan, penjualan, dan hitungan fisik |
 | **Pemilik** | Memantau kondisi warung, melihat laporan, dan mencoba simulasi |
 
+### User untuk login
+operator: operator@gmail.com || operator
+pemilik: pemilik@gmail.com || pemilik
+
 ### Menu
 
 | Menu | Isi |
